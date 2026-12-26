@@ -1,0 +1,11 @@
+name: trusted-push
+on: { push: { branches: [ main ] } }
+permissions: { contents: read }
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "canary-$GITHUB_EVENT_NAME-$GITHUB_RUN_ID" > blob.txt
+      - uses: actions/cache/save@v4
+        with: { path: blob.txt, key: canary-push-${{ github.run_id }} }
+      - run: echo "event=$GITHUB_EVENT_NAME run=$GITHUB_RUN_ID key=canary-push-${{ github.run_id }}"

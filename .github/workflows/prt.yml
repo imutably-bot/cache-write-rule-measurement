@@ -1,0 +1,10 @@
+name: prt
+on: { pull_request_target: {} }
+permissions: { contents: read }
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "canary-$GITHUB_EVENT_NAME-$GITHUB_RUN_ID" > blob.txt
+      - uses: actions/cache/save@v4
+        with: { path: blob.txt, key: canary-prt-${{ github.run_id }} }

@@ -1,0 +1,10 @@
+name: after-run
+on: { workflow_run: { workflows: ["trusted-push"], types: [completed] } }
+permissions: { contents: read }
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "canary-$GITHUB_EVENT_NAME-$GITHUB_RUN_ID" > blob.txt
+      - uses: actions/cache/save@v4
+        with: { path: blob.txt, key: canary-wfrun-${{ github.run_id }} }
