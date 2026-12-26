@@ -1,0 +1,14 @@
+name: plant
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "keepalive-$GITHUB_RUN_ID" > blob.txt
+      - uses: actions/cache/save@v4
+        with:
+          path: blob.txt
+          key: keepalive-planted

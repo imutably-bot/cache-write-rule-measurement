@@ -1,0 +1,14 @@
+name: prt-restore
+on:
+  pull_request_target:
+permissions:
+  contents: read
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/cache/restore@v4
+        with:
+          path: blob.txt
+          key: keepalive-planted
+      - run: echo "restored keepalive-planted from outsider event $GITHUB_EVENT_NAME run $GITHUB_RUN_ID"
